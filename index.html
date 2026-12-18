@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Will coin snap timings</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html { background: #0b0c0f; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 20px 12px 32px;
+    background: #0b0c0f;
+    color: #f4f4f4;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  main { width: 100%; max-width: 390px; margin: 0 auto; }
+  h1 {
+    margin: 0 0 20px;
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+  }
+  figure { margin: 0 0 28px; }
+  figure:last-child { margin-bottom: 0; }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+    background: #000;
+  }
+  figcaption {
+    margin-top: 10px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Will coin snap timings</h1>
+
+  <figure>
+    <img src="coin-snap/coin-snap.gif" alt="Will coin snap, 1.2 s" width="390" height="844">
+    <figcaption>1.2 s</figcaption>
+  </figure>
+
+  <figure>
+    <img src="coin-snap/coin-snap-1.5s.gif" alt="Will coin snap, 1.5 s" width="390" height="844">
+    <figcaption>1.5 s</figcaption>
+  </figure>
+
+  <figure>
+    <img src="coin-snap/coin-snap-1.7s.gif" alt="Will coin snap, 1.7 s" width="390" height="844">
+    <figcaption>1.7 s</figcaption>
+  </figure>
+
+  <figure>
+    <img src="coin-snap/coin-snap-2.0s.gif" alt="Will coin snap, 2.0 s" width="390" height="844">
+    <figcaption>2.0 s</figcaption>
+  </figure>
+
+  <figure>
+    <img src="coin-snap/coin-snap-2.3s.gif" alt="Will coin snap, 2.3 s" width="390" height="844">
+    <figcaption>2.3 s</figcaption>
+  </figure>
+
+  <figure>
+    <img src="coin-snap/coin-snap-2.5s.gif" alt="Will coin snap, 2.5 s" width="390" height="844">
+    <figcaption>2.5 s</figcaption>
+  </figure>
+</main>
+
+<script>
+  // The base coin-snap.gif is the 1.2 s version; the others carry their time in the file name.
+  const timeFromFileName = (src) => {
+    const fileName = src.split("/").pop();
+    const match = fileName.match(/^coin-snap-(\d+(?:\.\d+)?)s\.gif$/i);
+    return match ? `${match[1]} s` : "1.2 s";
+  };
+
+  document.querySelectorAll("figure").forEach((figure) => {
+    const img = figure.querySelector("img");
+    const caption = figure.querySelector("figcaption");
+    const label = timeFromFileName(img.getAttribute("src"));
+    img.alt = `Will coin snap, ${label}`;
+    caption.textContent = label;
+  });
+</script>
+</body>
+</html>
